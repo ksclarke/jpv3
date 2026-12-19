@@ -1,9 +1,9 @@
-# JPv3 CLI
+# Using jpv3
 
 ***
 
-The JPv3 CLI is an experimental tool for working with IIIF Presentation 3 documents. It may, in the future, be spun
-off into its own project.
+jpv3 is an experimental command line tool for working with IIIF Presentation 3 documents. It's built on the
+[jiiify-presentation](https://github.com/ksclarke/jiiify-presentation) library.
 
 The latest usage instructions are available from the command line. To view them, run:
 
@@ -11,7 +11,7 @@ The latest usage instructions are available from the command line. To view them,
 jpv3 --help
 ```
 
-Alternatively, this README has simple instructions for getting started with the tool. These are intended to provide a
+Alternatively, this page has simple instructions for getting started with the tool. These are intended to provide a
 quick overview, not a comprehensive guide.
 
 ### Getting Started
