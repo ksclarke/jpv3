@@ -2,7 +2,6 @@ package info.freelibrary.jpv3;
 
 import static org.junit.Assert.assertEquals;
 
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
 import info.freelibrary.util.Constants;
 import info.freelibrary.util.Logger;
 import info.freelibrary.util.LoggerFactory;

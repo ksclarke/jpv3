@@ -13,7 +13,6 @@ import info.freelibrary.iiif.presentation.v3.Manifest;
 import info.freelibrary.iiif.presentation.v3.ResourceTypes;
 import info.freelibrary.iiif.presentation.v3.jsonb.IIIFJsonb;
 import info.freelibrary.iiif.presentation.v3.properties.MediaType;
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
 import info.freelibrary.jpv3.csv.Keys;
 import info.freelibrary.jpv3.csv.Row;
 import info.freelibrary.util.Logger;

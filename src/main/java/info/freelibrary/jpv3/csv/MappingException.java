@@ -1,7 +1,7 @@
 
 package info.freelibrary.jpv3.csv;
 
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
+import info.freelibrary.jpv3.MessageCodes;
 import info.freelibrary.util.I18nException;
 
 import java.io.Serial;

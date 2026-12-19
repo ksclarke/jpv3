@@ -4,7 +4,6 @@ package info.freelibrary.jpv3;
 import static info.freelibrary.util.Constants.*;
 
 import info.freelibrary.iiif.presentation.v3.properties.MediaType;
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
 import info.freelibrary.jpv3.csv.Configs;
 import info.freelibrary.jpv3.csv.Mapper;
 import info.freelibrary.jpv3.csv.MappingException;

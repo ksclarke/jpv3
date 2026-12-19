@@ -23,7 +23,7 @@ import info.freelibrary.iiif.presentation.v3.properties.behaviors.CollectionBeha
 import info.freelibrary.iiif.presentation.v3.properties.behaviors.ManifestBehavior;
 import info.freelibrary.iiif.presentation.v3.services.ImageService;
 import info.freelibrary.iiif.presentation.v3.services.ImageService2;
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
+import info.freelibrary.jpv3.MessageCodes;
 import info.freelibrary.util.Env;
 import info.freelibrary.util.StringUtils;
 import info.freelibrary.util.ThrowingFunction;

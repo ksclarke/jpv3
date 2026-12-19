@@ -16,7 +16,7 @@ import info.freelibrary.iiif.presentation.v3.id.Minter;
 import info.freelibrary.iiif.presentation.v3.id.MinterFactory;
 import info.freelibrary.iiif.presentation.v3.services.ImageService;
 import info.freelibrary.iiif.presentation.v3.services.ImageService2;
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
+import info.freelibrary.jpv3.MessageCodes;
 import info.freelibrary.jpv3.JPv3Utils;
 import info.freelibrary.util.Logger;
 import info.freelibrary.util.LoggerFactory;

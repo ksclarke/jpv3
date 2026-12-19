@@ -1,7 +1,7 @@
 
 package info.freelibrary.jpv3.csv;
 
-import static info.freelibrary.iiif.presentation.v3.utils.TestUtils.replaceIDs;
+import static info.freelibrary.jpv3.TestUtils.replaceIDs;
 import static info.freelibrary.util.Constants.*;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -9,8 +9,8 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.Assume.assumeTrue;
 
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
-import info.freelibrary.iiif.presentation.v3.utils.TestUtils;
+import info.freelibrary.jpv3.MessageCodes;
+import info.freelibrary.jpv3.TestUtils;
 import info.freelibrary.util.FileUtils;
 import info.freelibrary.util.Logger;
 import info.freelibrary.util.LoggerFactory;

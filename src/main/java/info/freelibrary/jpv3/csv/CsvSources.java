@@ -5,7 +5,7 @@ import static info.freelibrary.jpv3.JPv3.CSV_EXT;
 import static info.freelibrary.jpv3.JPv3.ZIP_EXT;
 import static info.freelibrary.util.Constants.SLASH;
 
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
+import info.freelibrary.jpv3.MessageCodes;
 import info.freelibrary.jpv3.JPv3Utils;
 import info.freelibrary.util.Logger;
 import info.freelibrary.util.LoggerFactory;
