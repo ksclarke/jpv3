@@ -286,13 +286,15 @@
                             </rules>
                         </configuration>
                     </execution>
-                    <!-- Snapshots of jiiify-presentation are fine while developing, but never in a release -->
+                    <!-- For now, jpv3 (releases included) may use jiiify-presentation snapshots; nothing else may -->
                     <execution>
                         <id>enforce-no-snapshots</id>
                         <configuration>
                             <rules>
                                 <requireReleaseDeps>
-                                    <onlyWhenRelease>true</onlyWhenRelease>
+                                    <excludes>
+                                        <exclude>info.freelibrary:jiiify-presentation-v3</exclude>
+                                    </excludes>
                                 </requireReleaseDeps>
                             </rules>
                         </configuration>
@@ -350,6 +352,23 @@
     </build>
 
     <profiles>
+        <!-- Gets jiiify-presentation snapshots from Sonatype; off by default, so a local `mvn install` is used -->
+        <profile>
+            <id>snapshots</id>
+            <repositories>
+                <repository>
+                    <id>central-portal-snapshots</id>
+                    <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+                    <releases>
+                        <enabled>false</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </repository>
+            </repositories>
+        </profile>
+
         <!-- Builds the jpv3 executable with GraalVM's native-image -->
         <profile>
             <id>native</id>
