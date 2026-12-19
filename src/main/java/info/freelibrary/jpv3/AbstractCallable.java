@@ -11,7 +11,6 @@ import de.siegmar.fastcsv.writer.LineDelimiter;
 import info.freelibrary.iiif.presentation.v3.Collection;
 import info.freelibrary.iiif.presentation.v3.properties.MediaType;
 import info.freelibrary.iiif.presentation.v3.utils.Manifestor;
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
 import info.freelibrary.jpv3.csv.CsvSources;
 import info.freelibrary.jpv3.csv.Keys;
 import info.freelibrary.jpv3.csv.Row;

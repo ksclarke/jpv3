@@ -12,8 +12,6 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 import de.siegmar.fastcsv.reader.CsvReader;
 import de.siegmar.fastcsv.reader.NamedCsvRecord;
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
-import info.freelibrary.iiif.presentation.v3.utils.TestUtils;
 import info.freelibrary.jpv3.csv.Configs;
 import info.freelibrary.jpv3.csv.Keys;
 import info.freelibrary.jpv3.csv.Row;

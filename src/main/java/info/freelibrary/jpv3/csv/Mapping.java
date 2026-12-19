@@ -1,6 +1,6 @@
 package info.freelibrary.jpv3.csv;
 
-import info.freelibrary.iiif.presentation.v3.utils.MessageCodes;
+import info.freelibrary.jpv3.MessageCodes;
 import info.freelibrary.util.IllegalArgumentI18nException;
 import info.freelibrary.util.warnings.PMD;
 import org.jetbrains.annotations.NotNull;

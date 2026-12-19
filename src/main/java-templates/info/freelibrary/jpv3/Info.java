@@ -7,7 +7,7 @@ package info.freelibrary.jpv3;
 public final class Info {
 
     /** The version of the jpv3 tool. */
-    public static final String APP_VERSION = "0.0.1-SNAPSHOT";
+    public static final String APP_VERSION = "${project.version}";
 
     /** The name of the jpv3 tool. */
     public static final String APP_NAME = "jpv3";

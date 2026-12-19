@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>jpv3</artifactId>
+    <packaging>jar</packaging>
+    <version>${revision}</version>
+
+    <name>jpv3</name>
+    <description>A command line tool for working with IIIF Presentation 3 manifests and collection documents</description>
+    <url>https://github.com/ksclarke/jpv3</url>
+
+    <licenses>
+        <license>
+            <name>Mozilla Public License 2.0 (MPL-2.0)</name>
+            <url>https://opensource.org/licenses/MPL-2.0</url>
+        </license>
+    </licenses>
+
+    <scm>
+        <connection>scm:git:git@github.com:ksclarke/jpv3.git</connection>
+        <developerConnection>scm:git:git@github.com:ksclarke/jpv3.git</developerConnection>
+        <url>git@github.com:ksclarke/jpv3.git</url>
+    </scm>
+
+    <issueManagement>
+        <system>GitHub</system>
+        <url>https://github.com/ksclarke/jpv3/issues</url>
+    </issueManagement>
+
+    <developers>
+        <developer>
+            <id>ksclarke</id>
+            <name>Kevin S. Clarke</name>
+            <email>ksclarke@ksclarke.io</email>
+            <timezone>America/New_York</timezone>
+        </developer>
+    </developers>
+
+    <properties>
+        <revision>0.0.0-SNAPSHOT</revision>
+
+        <!-- Application dependencies -->
+        <jiiify.presentation.version>0.0.0-SNAPSHOT</jiiify.presentation.version>
+        <freelib.utils.version>6.0.2</freelib.utils.version>
+        <avaje.jsonb.version>3.16</avaje.jsonb.version>
+        <jspecify.version>1.0.1</jspecify.version>
+        <snakeyaml.version>2.7</snakeyaml.version>
+        <fastcsv.version>4.4.1</fastcsv.version>
+        <picocli.version>4.7.7</picocli.version>
+        <mapdb.version>3.1.0</mapdb.version>
+
+        <!-- MapDB's transitive dependencies are SNAPSHOTs, so we pin stable versions -->
+        <kotlin.version>2.2.10</kotlin.version>
+        <guava.version>33.4.8-jre</guava.version>
+
+        <!-- Build-related dependencies -->
+        <templating.plugin.version>3.1.0</templating.plugin.version>
+        <native.maven.plugin.version>1.1.0</native.maven.plugin.version>
+
+        <!-- Test-related dependencies -->
+        <magicfree.json.version>0.11.0</magicfree.json.version>
+        <mockito.version>5.20.0</mockito.version>
+
+        <!-- The log level to use when testing -->
+        <!--suppress UnresolvedMavenProperty -->
+        <testLogLevel>${testLogLevel:-INFO}</testLogLevel>
+
+        <!-- Test level overrides -->
+        <skipUTs>false</skipUTs>
+        <skipITs>false</skipITs>
+
+        <!-- Skip native build when using the 'native' profile -->
+        <skipNativeBuild>false</skipNativeBuild>
+
+        <!-- Credentials for the integration tests that talk to a IIIF server -->
+        <jpv3.username>test_user</jpv3.username>
+        <jpv3.password>test_pswd</jpv3.password>
+
+        <!-- Mockito configuration properties -->
+        <mockito.path>${settings.localRepository}/org/mockito/mockito-core/${mockito.version}</mockito.path>
+        <mockito.agent.arg>-javaagent:${mockito.path}/mockito-core-${mockito.version}.jar</mockito.agent.arg>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>info.freelibrary</groupId>
+            <artifactId>jiiify-presentation-v3</artifactId>
+            <version>${jiiify.presentation.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>info.freelibrary</groupId>
+            <artifactId>freelib-utils</artifactId>
+            <version>${freelib.utils.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.avaje</groupId>
+            <artifactId>avaje-jsonb</artifactId>
+            <version>${avaje.jsonb.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+            <version>${jspecify.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.yaml</groupId>
+            <artifactId>snakeyaml</artifactId>
+            <version>${snakeyaml.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>de.siegmar</groupId>
+            <artifactId>fastcsv</artifactId>
+            <version>${fastcsv.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>info.picocli</groupId>
+            <artifactId>picocli</artifactId>
+            <version>${picocli.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mapdb</groupId>
+            <artifactId>mapdb</artifactId>
+            <version>${mapdb.version}</version>
+            <exclusions>
+                <!-- Exclude transitive Kotlin stdlib SNAPSHOT (replaced with the stable version below) -->
+                <exclusion>
+                    <groupId>org.jetbrains.kotlin</groupId>
+                    <artifactId>kotlin-stdlib</artifactId>
+                </exclusion>
+                <!-- Exclude transitive Guava SNAPSHOT (replaced with the stable version below) -->
+                <exclusion>
+                    <groupId>com.google.guava</groupId>
+                    <artifactId>guava</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.jetbrains.kotlin</groupId>
+            <artifactId>kotlin-stdlib</artifactId>
+            <version>${kotlin.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+        </dependency>
+
+        <!-- The dependencies below are only used for testing -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>info.freelibrary</groupId>
+            <artifactId>magicfree-json</artifactId>
+            <version>${magicfree.json.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <testResources>
+            <testResource>
+                <directory>src/test/resources</directory>
+                <includes>
+                    <include>logback-test.xml</include>
+                </includes>
+                <filtering>true</filtering>
+            </testResource>
+            <testResource>
+                <directory>src/test/resources</directory>
+                <excludes>
+                    <exclude>logback-test.xml</exclude>
+                </excludes>
+                <filtering>false</filtering>
+            </testResource>
+
+            <!-- We can also override the default logging configuration with a file in our root project directory -->
+            <testResource>
+                <directory>${project.basedir}</directory>
+                <includes>
+                    <include>logback-test.xml</include>
+                </includes>
+                <filtering>true</filtering>
+            </testResource>
+        </testResources>
+
+        <plugins>
+            <!-- Generates our MessageCodes class from the jpv3_messages.xml resource file -->
+            <plugin>
+                <groupId>info.freelibrary</groupId>
+                <artifactId>freelib-maven-plugins</artifactId>
+                <configuration>
+                    <generatedSourcesDirectory>${project.basedir}/src/main/generated</generatedSourcesDirectory>
+                </configuration>
+            </plugin>
+
+            <!-- Generates the Info class, so the version jpv3 reports comes from the build -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>templating-maven-plugin</artifactId>
+                <version>${templating.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>filter-sources</id>
+                        <goals>
+                            <goal>filter-sources</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-compile</id>
+                        <configuration>
+                            <!-- Generates picocli's native-image configuration for the command line classes -->
+                            <annotationProcessorPaths>
+                                <path>
+                                    <groupId>info.picocli</groupId>
+                                    <artifactId>picocli-codegen</artifactId>
+                                    <version>${picocli.version}</version>
+                                </path>
+                            </annotationProcessorPaths>
+                            <compilerArgs>
+                                <arg>-Aproject=${project.groupId}/${project.artifactId}</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <links>
+                        <link>https://javadoc.io/doc/info.freelibrary/freelib-utils/${freelib.utils.version}/</link>
+                    </links>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-pmd-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules combine.self="override">
+                                <requireJavaVersion>
+                                    <version>[25,)</version>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                    <!-- Snapshots of jiiify-presentation are fine while developing, but never in a release -->
+                    <execution>
+                        <id>enforce-no-snapshots</id>
+                        <configuration>
+                            <rules>
+                                <requireReleaseDeps>
+                                    <onlyWhenRelease>true</onlyWhenRelease>
+                                </requireReleaseDeps>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-dependency-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-resources-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <skipTests>${skipUTs}</skipTests>
+                    <!--suppress UnresolvedMavenProperty warning for jacoco.agent.arg -->
+                    <argLine><![CDATA[ ${jacoco.agent.arg} ${mockito.agent.arg}
+                        --add-opens java.base/java.util=ALL-UNNAMED
+                        --add-opens=java.base/java.lang=ALL-UNNAMED
+                        --enable-native-access=ALL-UNNAMED
+                    ]]></argLine>
+                    <forkCount>1</forkCount>
+                    <reuseForks>false</reuseForks>
+                    <environmentVariables>
+                        <JPV3_HOST>https://iiif.library.ucla.edu</JPV3_HOST>
+                    </environmentVariables>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <skipITs>${skipITs}</skipITs>
+                    <!-- JPv3IT runs the native executable, so it only runs in the 'native' profile -->
+                    <excludes>
+                        <exclude>**/JPv3IT.java</exclude>
+                    </excludes>
+                    <argLine><![CDATA[
+                        --add-opens java.base/sun.nio.ch=ALL-UNNAMED
+                        --add-opens java.base/java.io=ALL-UNNAMED
+                        --enable-native-access=ALL-UNNAMED
+                    ]]></argLine>
+                    <!-- This works for UCLA currently; a container or mock is needed for more generic testing -->
+                    <environmentVariables>
+                        <JPV3_USERNAME>${jpv3.username}</JPV3_USERNAME>
+                        <JPV3_PASSWORD>${jpv3.password}</JPV3_PASSWORD>
+                    </environmentVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Builds the jpv3 executable with GraalVM's native-image -->
+        <profile>
+            <id>native</id>
+
+            <properties>
+                <graalvm.agent.arg>
+                    ${project.basedir}/target/classes/META-INF/native-image/${project.groupId}/${project.artifactId}/
+                </graalvm.agent.arg>
+                <build.profile>native</build.profile>
+                <native.image.agent>true</native.image.agent>
+
+                <!-- Default is the most basic; other options: 'x86-64-v2' or 'armv8-a' or 'native' -->
+                <build.arch>compatibility</build.arch>
+            </properties>
+
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.graalvm.buildtools</groupId>
+                        <artifactId>native-maven-plugin</artifactId>
+                        <version>${native.maven.plugin.version}</version>
+                        <extensions>true</extensions>
+                        <executions>
+                            <execution>
+                                <id>build-native</id>
+                                <goals>
+                                    <goal>compile-no-fork</goal>
+                                </goals>
+                                <phase>package</phase>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <agent>true</agent>
+                            <mainClass>info.freelibrary.jpv3.JPv3</mainClass>
+                            <imageName>jpv3</imageName>
+                            <buildArgs>
+                                <!--<arg>-Os</arg>--><!-- small size for containers -->
+                                <arg>-O3</arg><!-- optimized for desktop -->
+                                <arg>-march=${build.arch}</arg>
+                                <arg>--enable-native-access=ALL-UNNAMED</arg>
+                                <arg>--enable-url-protocols=https</arg>
+                                <arg>-H:-ReduceImplicitExceptionStackTraceInformation</arg><!-- For debugging -->
+                            </buildArgs>
+                            <metadataRepository>
+                                <enabled>true</enabled>
+                            </metadataRepository>
+                            <skip>${skipNativeBuild}</skip>
+                        </configuration>
+                    </plugin>
+
+                    <plugin>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <configuration>
+                            <excludes combine.self="override"/>
+                        </configuration>
+                    </plugin>
+
+                    <!-- Traces the tests, so the native image gets the metadata for what they exercise -->
+                    <plugin>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <systemPropertyVariables>
+                                <native.image.agent>true</native.image.agent>
+                            </systemPropertyVariables>
+                            <!--suppress UnresolvedMavenProperty warning for jacoco.agent.arg-->
+                            <argLine><![CDATA[ ${jacoco.agent.arg} ${mockito.agent.arg}
+                              -agentlib:native-image-agent=config-merge-dir=${graalvm.agent.arg},caller-filter-file=${project.basedir}/src/main/tools/graalvm/agent-caller-filter.json
+                              --add-opens java.base/java.util=ALL-UNNAMED
+                              --add-opens=java.base/java.lang=ALL-UNNAMED
+                              --enable-native-access=ALL-UNNAMED
+                            ]]></argLine>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+    <!-- Pulls in standard FreeLibrary Project configuration options -->
+    <parent>
+        <artifactId>freelib-parent</artifactId>
+        <groupId>info.freelibrary</groupId>
+        <version>14.4.0</version>
+    </parent>
+
+</project>

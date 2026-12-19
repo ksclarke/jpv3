@@ -3,7 +3,7 @@ package info.freelibrary.jpv3.csv;
 
 
 import info.freelibrary.iiif.presentation.v3.Collection;
-import info.freelibrary.iiif.presentation.v3.utils.TestUtils;
+import info.freelibrary.jpv3.TestUtils;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
