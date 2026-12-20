@@ -3,7 +3,7 @@
 
   <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
     <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
-      <level>${testLogLevel:-INFO}</level>
+      <level>${testLogLevel}</level>
     </filter>
     <encoder>
       <pattern>[%level] %logger{45}:%X{line} | %msg%n</pattern>
@@ -18,7 +18,7 @@
     <appender-ref ref="STDOUT" />
   </logger>
 
-  <root level="${testLogLevel:-INFO}">
+  <root level="${testLogLevel}">
     <appender-ref ref="STDOUT" />
   </root>
 

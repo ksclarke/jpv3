@@ -52,7 +52,7 @@
 
         <!-- MapDB's transitive dependencies are SNAPSHOTs, so we pin stable versions -->
         <kotlin.version>2.2.10</kotlin.version>
-        <guava.version>33.0.0-jre</guava.version>
+        <guava.version>33.8.0-jre</guava.version>
 
         <!-- Build-related dependencies -->
         <templating.plugin.version>3.1.0</templating.plugin.version>
@@ -63,8 +63,7 @@
         <mockito.version>5.20.0</mockito.version>
 
         <!-- The log level to use when testing -->
-        <!--suppress UnresolvedMavenProperty -->
-        <testLogLevel>${testLogLevel:-INFO}</testLogLevel>
+        <testLogLevel>ERROR</testLogLevel>
 
         <!-- Test level overrides -->
         <skipUTs>false</skipUTs>
@@ -315,7 +314,7 @@
                 <configuration>
                     <skipTests>${skipUTs}</skipTests>
                     <!--suppress UnresolvedMavenProperty warning for jacoco.agent.arg -->
-                    <argLine><![CDATA[ ${jacoco.agent.arg} ${mockito.agent.arg}
+                    <argLine><![CDATA[ ${jacoco.agent.arg} ${mockito.agent.arg} -Xshare:off
                         --add-opens java.base/java.util=ALL-UNNAMED
                         --add-opens=java.base/java.lang=ALL-UNNAMED
                         --enable-native-access=ALL-UNNAMED
@@ -352,6 +351,20 @@
     </build>
 
     <profiles>
+        <!-- Uses JPV3_USERNAME and JPV3_PASSWORD from the shell when they're set; -D properties still take priority -->
+        <profile>
+            <id>env-credentials</id>
+            <activation>
+                <property>
+                    <name>env.JPV3_PASSWORD</name>
+                </property>
+            </activation>
+            <properties>
+                <jpv3.username>${env.JPV3_USERNAME}</jpv3.username>
+                <jpv3.password>${env.JPV3_PASSWORD}</jpv3.password>
+            </properties>
+        </profile>
+
         <!-- Gets jiiify-presentation snapshots from Sonatype; off by default, so a local `mvn install` is used -->
         <profile>
             <id>snapshots</id>
@@ -434,7 +447,7 @@
                                 <native.image.agent>true</native.image.agent>
                             </systemPropertyVariables>
                             <!--suppress UnresolvedMavenProperty warning for jacoco.agent.arg-->
-                            <argLine><![CDATA[ ${jacoco.agent.arg} ${mockito.agent.arg}
+                            <argLine><![CDATA[ ${jacoco.agent.arg} ${mockito.agent.arg} -Xshare:off
                               -agentlib:native-image-agent=config-merge-dir=${graalvm.agent.arg},caller-filter-file=${project.basedir}/src/main/tools/graalvm/agent-caller-filter.json
                               --add-opens java.base/java.util=ALL-UNNAMED
                               --add-opens=java.base/java.lang=ALL-UNNAMED
@@ -451,7 +464,7 @@
     <parent>
         <artifactId>freelib-parent</artifactId>
         <groupId>info.freelibrary</groupId>
-        <version>14.4.0</version>
+        <version>14.4.1</version>
     </parent>
 
 </project>

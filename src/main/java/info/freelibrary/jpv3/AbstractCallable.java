@@ -65,14 +65,19 @@ public abstract class AbstractCallable implements Callable<Integer> {
     /** The file extension for ZIP files. */
     public static final String ZIP_EXT = DOT_CHAR + MediaType.APPLICATION_ZIP.getExt();
 
-    /**
-     * Builds the CSV readers, which are lenient: records may have more or fewer fields than the header.
-     */
+    /**  Builds the CSV readers, which are lenient: records may have more or fewer fields than the header. */
     private static final CsvReader.CsvReaderBuilder CSV_READER = CsvReader.builder().detectBomHeader(true)
       .extraFieldStrategy(FieldMismatchStrategy.IGNORE).missingFieldStrategy(FieldMismatchStrategy.IGNORE);
 
     /** Builds the CSV writers, with Unix line endings. */
     private static final CsvWriter.CsvWriterBuilder CSV_WRITER = CsvWriter.builder().lineDelimiter(LineDelimiter.LF);
+
+    /**
+     * Creates a new command line callable; for use by subclasses.
+     */
+    protected AbstractCallable() {
+        super();
+    }
 
     /**
      * Retrieves what will be used as the parent directory for a ZIP file or CSV file.
