@@ -29,7 +29,7 @@ For instructions on creating and uploading manifests, see [Using jpv3](docs/usag
 Building jpv3 needs:
 
 * JDK >= 25
-* Maven >= 3.8.6
+* Maven >= 3.9.0
 * [GraalVM](https://www.graalvm.org/) 25 or later, to build the native executable
 
 To check the project out and build it, type:

@@ -52,7 +52,7 @@
 
         <!-- MapDB's transitive dependencies are SNAPSHOTs, so we pin stable versions -->
         <kotlin.version>2.2.10</kotlin.version>
-        <guava.version>33.4.8-jre</guava.version>
+        <guava.version>33.0.0-jre</guava.version>
 
         <!-- Build-related dependencies -->
         <templating.plugin.version>3.1.0</templating.plugin.version>
