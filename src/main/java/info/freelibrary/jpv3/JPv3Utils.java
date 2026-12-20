@@ -327,6 +327,13 @@ public final class JPv3Utils {
         /** The header size. */
         private static final int HEADER_SIZE = 4;
 
+        /**
+         * Creates a new file type detector. The constructor is public because the detector is loaded as a service.
+         */
+        public JPv3FileDetector() {
+            super();
+        }
+
         @Override
         @SuppressWarnings({ PMD.CYCLOMATIC_COMPLEXITY, Checkstyle.BOOLEAN_EXPR_COMPLEXITY,
             "BooleanExpressionComplexity" })

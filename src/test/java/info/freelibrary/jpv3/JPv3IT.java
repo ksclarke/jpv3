@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.Assume.assumeTrue;
 
+import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.LoggerContext;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
@@ -450,6 +451,12 @@ public class JPv3IT {
         final String rootLoggerName = org.slf4j.Logger.ROOT_LOGGER_NAME;
         final ch.qos.logback.classic.Logger rootLogger = loggerContext.getLogger(rootLoggerName);
         final ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        final Level rootLevel = rootLogger.getLevel();
+
+        // The checks below look for INFO messages, which a quieter test log level would otherwise discard
+        if (!rootLogger.isInfoEnabled()) {
+            rootLogger.setLevel(Level.INFO);
+        }
 
         appender.setContext(loggerContext);
         appender.start();
@@ -471,6 +478,7 @@ public class JPv3IT {
         } finally {
             rootLogger.detachAppender(appender);
             appender.stop();
+            rootLogger.setLevel(rootLevel);
         }
     }
 
