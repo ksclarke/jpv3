@@ -9,6 +9,8 @@ jobs:
   approve-pr:
     name: PR Auto-Approver
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
     env:
       AUTO_PR_APPROVAL: ${{ secrets.AUTO_PR_APPROVAL }}
     steps:
