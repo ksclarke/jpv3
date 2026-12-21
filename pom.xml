@@ -56,7 +56,7 @@
 
         <!-- Build-related dependencies -->
         <templating.plugin.version>3.1.0</templating.plugin.version>
-        <native.maven.plugin.version>1.1.0</native.maven.plugin.version>
+        <native.maven.plugin.version>1.1.21</native.maven.plugin.version>
 
         <!-- Test-related dependencies -->
         <magicfree.json.version>0.11.0</magicfree.json.version>
@@ -360,6 +360,7 @@
                 </property>
             </activation>
             <properties>
+                <!--suppress UnresolvedMavenProperty -->
                 <jpv3.username>${env.JPV3_USERNAME}</jpv3.username>
                 <jpv3.password>${env.JPV3_PASSWORD}</jpv3.password>
             </properties>
@@ -399,6 +400,9 @@
 
             <build>
                 <plugins>
+                    <!-- .mvn/jvm.config hides this plugin's log output (its toolchain warnings and the "graalvm
+                         reachability metadata repository" lines). To see it, add to the mvn command:
+                         -Dorg.slf4j.simpleLogger.log.org.graalvm.buildtools.maven.NativeCompileNoForkMojo=info -->
                     <plugin>
                         <groupId>org.graalvm.buildtools</groupId>
                         <artifactId>native-maven-plugin</artifactId>
