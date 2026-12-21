@@ -3,7 +3,7 @@
 jpv3 is a command line tool for working with [IIIF Presentation 3](https://iiif.io/api/presentation/3.0/) manifests
 and collection documents. It turns CSV files into manifests and collection documents, and can upload them to a IIIF
 manifest server. It's built on the [jiiify-presentation](https://github.com/ksclarke/jiiify-presentation) library and
-is distributed as a native executable for Linux, macOS, and Windows.
+is distributed as a native executable for Linux (x64 and arm64), macOS (Apple Silicon), and Windows (x64).
 
 *Warning:* jpv3 is still in early development, and its options may change before it reaches version 1.0.0.
 
@@ -11,7 +11,7 @@ is distributed as a native executable for Linux, macOS, and Windows.
 
 Binaries for each release are attached to the project's [GitHub releases](https://github.com/ksclarke/jpv3/releases).
 
-On macOS, jpv3 can also be installed with Homebrew:
+On Apple Silicon Macs and on Linux, jpv3 can also be installed with Homebrew:
 
     brew tap freelibrary/homebrew-tap
     brew install jpv3
