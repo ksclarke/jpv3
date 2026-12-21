@@ -28,23 +28,35 @@ For instructions on creating and uploading manifests, see [Using jpv3](docs/usag
 
 Building jpv3 needs:
 
-* JDK >= 25
+* [GraalVM](https://www.graalvm.org/) 25 or later (needed for the native executable)
 * Maven >= 3.9.0
-* [GraalVM](https://www.graalvm.org/) 25 or later, to build the native executable
 
-To check the project out and build it, type:
+During the WIP stage, jpv3 also depends on a development version of
+[jiiify-presentation](https://github.com/ksclarke/jiiify-presentation), which has to be installed in your local Maven
+repository first. To check it out and install it, type:
+
+    git clone https://github.com/ksclarke/jiiify-presentation.git
+    cd jiiify-presentation
+    git checkout jackson-rewrite
+    mvn install -DskipUTs=true -DskipITs=true
+    cd ..
+
+When the `jackson-rewrite` branch changes, run `git pull` and the same `mvn install` command in that checkout again.
+
+Then, to check out jpv3, build it, and run its tests, type:
 
     git clone https://github.com/ksclarke/jpv3.git
     cd jpv3
     mvn verify
 
+Some integration tests talk to a live IIIF server and are skipped unless the `JPV3_USERNAME` and `JPV3_PASSWORD`
+environment variables are set (see [Using jpv3](docs/usage.md)). You can also supply them on the command line:
+
+    mvn verify -Djpv3.username=YOUR_USERNAME -Djpv3.password=YOUR_PASSWORD
+
 To build the native executable, `target/jpv3`, use the `native` profile:
 
     mvn -Pnative verify
-
-jpv3 depends on a snapshot of jiiify-presentation while both are being developed. To build against a local copy of
-the library, run `mvn install` in your jiiify-presentation checkout first. To build against the latest published
-snapshot instead, add the `snapshots` profile, e.g., `mvn -Psnapshots verify`.
 
 _Note:_ If you build the project with one of the custom profiles defined in the POM, please remember to run `mvn clean`
 before building again with a different profile (including the default profile).
