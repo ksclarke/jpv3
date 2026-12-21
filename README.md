@@ -58,7 +58,7 @@ To build the native executable, `target/jpv3`, use the `native` profile:
 
     mvn -Pnative verify
 
-The project's `.mvn/jvm.config` hides the native build plugin's log output, which includes harmless warnings about Maven
+The project's `.mvn/jvm.config` hides the native build plugin's log output, which includes warnings about Maven
 toolchains. When troubleshooting the native build, that output (including which GraalVM reachability metadata each
 dependency gets) can be turned back on for a single run:
 
