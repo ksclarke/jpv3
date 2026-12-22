@@ -10,10 +10,10 @@ import org.jspecify.annotations.NonNull;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
@@ -114,7 +114,7 @@ public class AbstractCallableTest {
      */
     @Test
     public void testReadHeaders() throws IOException {
-        final String source = StringUtils.read(new File("src/test/resources/csv/jbu-collection.csv"));
+        final String source = Files.readString(Path.of("src/test/resources/csv/jbu-collection.csv"));
         final List<String> actual = myCallable.readHeaders(source);
         final List<String> expected = List.of("File Name", "Object Type", "Title", "Item Sequence", "Item ARK",
           "Parent ARK", "IIIF target", "viewingHint", "Text direction", "Bucketeer state", "Thumbnail",

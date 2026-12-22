@@ -19,7 +19,6 @@ import info.freelibrary.util.FileUtils;
 import info.freelibrary.util.HTTP;
 import info.freelibrary.util.IllegalArgumentI18nException;
 import info.freelibrary.util.Logger;
-import info.freelibrary.util.StringUtils;
 import info.freelibrary.util.warnings.PMD;
 import org.jspecify.annotations.NonNull;
 
@@ -309,7 +308,7 @@ public abstract class AbstractCallable implements Callable<Integer> {
 
         try (ZipWriter zipWriter = new ZipWriter(aOutputFile)) {
             csvSources.forEach(uncheck(path -> {
-                final String contents = StringUtils.read(path.toFile());
+                final String contents = Files.readString(path);
                 final String csvPath = path.toString();
                 final String csvData = updateCSV(contents, aHost.toString());
 
