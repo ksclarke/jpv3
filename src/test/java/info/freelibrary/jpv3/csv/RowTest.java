@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 /** Tests of the Row class. */
@@ -37,7 +38,7 @@ public class RowTest {
      */
     @Test
     public void testToString() throws IOException {
-        final String json = Json.parse(StringUtils.read(JSON_FILE.toFile())).asArray().get(0).toString();
+        final String json = Json.parse(Files.readString(JSON_FILE)).asArray().get(0).toString();
         final String expected = StringUtils.format("""
             {
               "{}": "Collection",
