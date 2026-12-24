@@ -45,13 +45,24 @@ jobs:
           ref: jackson-rewrite
           path: jiiify-presentation
 
+      # Restores the local Maven repository. When a POM here or in jiiify-presentation changes, the exact key misses,
+      # so it falls back to the newest earlier cache, and only what changed is downloaded from Maven Central. The
+      # jiiify-presentation snapshot is left out, since each run builds and installs its own
+      - name: Cache Maven packages
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            ~/.m2/repository
+            !~/.m2/repository/info/freelibrary/jiiify-presentation-v3
+          key: ${{ runner.os }}-${{ runner.arch }}-maven-${{ hashFiles('jpv3/pom.xml', 'jiiify-presentation/pom.xml') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-maven-
+
       - name: Install GraalVM
         uses: graalvm/setup-graalvm@7a1da54cb7fdef4ea19f6ecdfa9ecf59dc5a48fe # v1.3.6
         with:
           java-version: '25'
           distribution: 'graalvm'
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          cache: 'maven'
 
       - name: Set release version
         run: |
